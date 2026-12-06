@@ -64,20 +64,7 @@ module ALU(
     output logic        N,                     //Sign/Negative Flag
     output logic        lts,
     output logic        ltu
-    );
-    
-    // One shared adder: A + B, or A + ~B + 1 (carry-in rides in the LSB)
-    logic        sub;
-    logic [31:0] bx;
-    logic [33:0] t;
-    logic [31:0] sum;
-    
-    assign sub = (ALUControlE == 4'b0001);
-    assign bx  = SrcBE ^ {32{sub}};
-    // 33-bit addition to preserve carry-out
-    assign t   = {1'b0, SrcAE, 1'b1} + {1'b0, bx, sub};
-
-    assign sum = t[32:1];
+);
 
   // Comparisons straight from the operands, not from the subtract result
   assign Z  = (SrcAE == SrcBE) ? 1:0;
@@ -86,8 +73,8 @@ module ALU(
 
   always_comb begin
     case (ALUControlE)
-      4'b0000: ALUResultE = sum;
-      4'b0001: ALUResultE = sum;
+      4'b0000: ALUResultE = $signed(SrcAE) + $signed(SrcBE);
+      4'b0001: ALUResultE = $signed(SrcAE) - $signed(SrcBE);
       4'b0010: ALUResultE = SrcAE << SrcBE[4:0];
       4'b0011: ALUResultE = {31'b0, lts};
       4'b0100: ALUResultE = {31'b0, ltu};
