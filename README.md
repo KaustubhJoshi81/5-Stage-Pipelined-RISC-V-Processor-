@@ -12,7 +12,7 @@ Changes to the original datapath:
 9. Changed PCSrc logic to accommodate all B-type & J-type instructions.
 
 I have also completed complete RTL to GDII physical design flow using LibreLane & achieved zero violations. 
-Changed made during this process:
+Changes made during this process:
 1. "EXTRA_EXCLUDED_CELLS": ["sky130_fd_sc_hd__dly*", "sky130_fd_sc_hd__clkdly*"]: In the slow-corner worst path, about half of the cell delay (roughly 15 of 30 ns)
 was in repair buffers, and most of those were sky130 delay cells (`dlymetal6s4s`, `clkdlybuf4s25`, `dlygate4sd1`).
 2. "DEFAULT_CORNER": "nom_ss_100C_1v60": The default optimization corner is the typical one (`nom_tt_025C_1v80`). The resizer stops when that corner meets timing, so the slow corner was never worked on directly.
